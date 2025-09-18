@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 220 15% 98%;
+    --accent: 160 70% 45%;
+    --primary: 220 70% 45%;
+    --success: 140 70% 50%;
+    --surface: 220 10% 100%;
+    --destructive: 0 70% 50%;
+    --text-primary: 220 15% 15%;
+    --text-secondary: 220 10% 40%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--bg));
+    color: hsl(var(--text-primary));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity duration-150;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-text-primary border border-gray-200 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors duration-150;
+  }
+  
+  .card {
+    @apply bg-surface rounded-lg p-4 shadow-card;
+  }
+  
+  .card-elevated {
+    @apply bg-surface rounded-lg p-6 shadow-dialog;
+  }
+}
